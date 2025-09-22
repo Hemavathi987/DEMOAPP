@@ -1,0 +1,24 @@
+<div class="container-fluid min-vh-100 d-flex align-items-stretch">
+
+  <!-- Sidebar -->
+  <div class="bg-dark p-3 rounded d-flex flex-column flex-shrink-0 " style="width: 250px;">
+    <h5 class="text-light mb-3">Menu</h5>
+    <ul class="navbar-nav flex-column">
+      <li class="nav-item mb-2">
+        <a class="nav-link text-light" routerLink="employee">Employee</a>
+      </li>
+      <li class="nav-item mb-2">
+        <a class="nav-link text-light" routerLink="second">Second</a>
+      </li>
+      <li class="nav-item mb-2">
+        <a class="nav-link text-light" routerLink="one">One</a>
+      </li>
+    </ul>
+  </div>
+  <!-- Right Content -->
+  <div class="flex-grow-1 p-3 d-flex overflow-auto">
+    <div class="card p-4 shadow flex-grow-1 d-flex">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

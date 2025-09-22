@@ -1,0 +1,39 @@
+<!-- Interpolation -->
+<p>{{Name}}</p>
+<!-- Property Binding -->
+<p style="color: darkblue; font-size: larger; font-family: 'Times New Roman', Times, serif;">My Full Name is =  {{getFullName()}}  </p>
+<!-- Two way binding -->
+<input [(ngModel)] = "Age" placeholder="Enter Your Name">
+<P >You Tyoed {{Age}}</P>
+<!-- Event binding -->
+ <button (click)="showmessage()">Click Me</button>
+<!-- Forms -->
+<h1>FOR Forms</h1>
+<form #myform="ngForm" (ngSubmit)="onSubmit(myform)">
+<label >NAME1</label>
+<input type="text" name="name1" [(ngModel)]="user.name1" required>
+<label>Age1</label>
+<input type="text" age="age1" [(ngModel)]="user.age1" required>
+<button type="submit">SUBMIT</button>
+</form>
+<p> Entered Name :   {{user.name1}}</p>
+<p> Entered Age  :   {{user.age1}}</p>
+
+<!-- NGIF -->
+ <p *ngIf="isVisible">This paragraph is </p>
+<!-- <button (click)="toggle()">Click Me</button> -->
+
+<!-- NgFor -->
+ <ul>
+  <li *ngFor="let emp of Employee;let i = index"> 
+   {{i+1}}.{{emp.Name}}-{{emp.Work}}
+  </li>
+ </ul>
+
+ <p>This is Only for If</p>
+<div *ngFor="let emp of Employee">
+  <div *ngIf="emp.Work === 'Account'">
+    {{ emp.Name }} - {{ emp.Work }}
+  </div>
+</div>
+ 

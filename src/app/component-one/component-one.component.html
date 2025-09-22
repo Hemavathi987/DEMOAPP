@@ -1,0 +1,23 @@
+<div class="d-flex fw-bold h3 justify-content-center" style="height: 60px;background-color: black;">
+    <p style="height: 20px;text-align: center;color: beige;">
+        Welcome
+    </p>
+</div>
+
+<div class="card d-flex flex-column p-5">
+    <p-dropdown
+    [options]="cities" 
+        [(ngModel)]="Selectedcity" 
+        optionLabel="name"
+        placeholder="Select a City">
+    </p-dropdown>
+    <div class="d-flex align-item-center justify-content-end mt-3">
+    <label for="buttondisplay" class="fw-bold text-danger" style="height: 100px;"> Button </label>
+    <p-calendar
+        [(ngModel)]="date1"
+        [showIcon]="true"
+        inputId="buttondisplay"
+          [showOnFocus]="false" />
+    </div>
+</div>
+   

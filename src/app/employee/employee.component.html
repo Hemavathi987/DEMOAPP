@@ -1,0 +1,136 @@
+<div class="min-vh-80 align-items-stretch" >
+    <div class="row">
+     <div class="col-7">
+      <h1 style="height: 50px; text-align: right; color: brown;">Welcome To Angular</h1>  
+     </div>   
+    </div>
+    <div class="container mt-4">
+    <div class="card p-5  text-center  border border-dark"  style="max-width: 1100px;margin: auto; color: brown;min-height: 500px; border: 3px solid black;">
+        <h2 class="card-title mb-3 ">Employee Forms</h2>
+    <form [formGroup]="myform"  class="p-3">
+     <div class="row align-items-center">
+  <!-- Name on left -->
+            <div class="col-auto">
+                <label for="Name" class="form-label fw-bold text-brown">Name</label>
+                    <input
+                     type="text"
+                     id="Name"                  
+                     formControlName="Name"
+                     class="form-control border border-3 border-dark"   
+                   
+                    />
+                    <div *ngIf="myform.get('Name')?.invalid && myform.get('Name')?.touched" class="text-danger small mt-1">
+                      <div *ngIf="myform.get('Name')?.errors?.['required']">
+                         Name is required
+                      </div>
+                    </div>
+           </div>
+
+  <!-- Email on right side -->
+            <div class="col-auto ms-auto">
+    <!-- Center label above the input -->
+                 <label for="Email" class="form-label fw-bold text-brown text-center d-block"> Email  </label>
+               
+                  <input
+                    type="text"
+                    id="Email"
+                 
+                     formControlName="Email"
+                    class="form-control border-dark border-3"
+                    style="min-width: 250px;"          
+                  />
+                  <div *ngIf="myform.get('Email')?.invalid && myform.get('Email')?.touched" class="text-danger small mt-1">
+                   <div *ngIf="myform.get('Email')?.errors?.['required']">  Email is required</div>
+                                  
+                  </div>
+            </div>
+      </div>
+        <div class="row align-items-center">
+              <div class="col-auto">
+               <label for="Age" class="form-label   " style="color: brown; font-weight: bold;">Age</label>
+            
+                  <input
+                      type="text"
+                      id="Age"                    
+                       formControlName="Age"
+                      class="form-control border-3 border-dark"               
+                    />
+                    <div *ngIf="myform.get('Age')?.invalid && myform.get('Age')?.touched" class="text-danger small mt-1">
+                     <div *ngIf="myform.get('Age')?.errors?.['required']">
+                      Age is required
+                     </div>
+                    </div>
+               </div>
+           
+           <div class="col-auto ms-auto">
+                <label for="PhoneNumber" class="form-label" style="color: brown;font-weight: bold;">Phone Number</label>
+                   <input
+                      type="number"
+                      id="PhoneNumber" 
+                       formControlName="PhoneNumber"
+                      class="form-control border-3 border-dark"
+                      style="min-width: 250px;"                     
+                   />
+                   <div *ngIf="myform.get('PhoneNumber')?.invalid && myform.get('PhoneNumber')?.touched" class="text-danger small mt-1">
+                    <div *ngIf="myform.get('PhoneNumber')?.errors?.['required']">
+                     PhoneNumber is required
+                    </div>
+                    <div *ngIf="myform.get('PhoneNumber')?.errors?.['pattern']">Enter a 10-digit number</div>
+                   </div>
+            </div>
+            
+       </div>
+       <p-toast />
+    <p-confirmPopup>
+        <ng-template pTemplate="content" let-message>
+            <div class="flex flex-column align-items-center w-full gap-3 border-bottom-1 surface-border p-3 mb-3">
+                <i [class]="message.icon" class="text-6xl text-primary-500"></i>
+                <p>{{ message.message }}</p>
+            </div>
+        </ng-template>
+    </p-confirmPopup>
+<p-button (onClick)="confirm($event)" label="Save" />
+
+        </form> 
+ 
+   
+    
+   
+
+    <div *ngIf="SubmittedList.length > 0" class="mt-4 text-start">
+     <h2 class="text-success">Submitted Data</h2>
+         <div class="mb-3">
+            <div class="col-auto">
+                  <input
+                  type="text"
+                   class="form-control"
+                   placeholder="Search by Name"
+                   [(ngModel)]="serchName"
+                   />
+            </div>
+        
+         </div>
+      <table class="table table-bordered text-center bg-light">
+          <thead class="table-class">
+            <tr>
+                <th>SI.No</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Age</th>
+                <th>PhoneNumber</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let data of (serchName ? filteredList : SubmittedList ); let i = index">
+                 <td>{{ i + 1 }}</td>
+                 <td>{{data.Name}}</td>
+                 <td>{{data.Email}}</td>
+                 <td>{{data.Age}}</td>
+                 <td>{{data.PhoneNumber}}</td>
+            </tr>
+          </tbody>
+      </table> 
+    </div>
+</div>
+</div>
+</div>
