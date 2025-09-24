@@ -4,20 +4,28 @@
     </p>
 </div>
 
-<div class="card d-flex flex-column p-5">
+<div class="card d-flex flex-row  justify-content-between p-5 gap-3">
     <p-dropdown
     [options]="cities" 
         [(ngModel)]="Selectedcity" 
         optionLabel="name"
         placeholder="Select a City">
     </p-dropdown>
-    <div class="d-flex align-item-center justify-content-end mt-3">
-    <label for="buttondisplay" class="fw-bold text-danger" style="height: 100px;"> Button </label>
+<div class="text-align-end">
+    <label for="buttondisplay" class="fw-bold text-danger mb-0 "  > Button </label>
     <p-calendar
         [(ngModel)]="date1"
         [showIcon]="true"
         inputId="buttondisplay"
           [showOnFocus]="false" />
-    </div>
+   </div>
+   
 </div>
+<div class="row mt-4 gap-3">
+    <div class="col text-center">
+    <p-button (onClick)="addsingle()" label="Show Data"></p-button>
+    <p-button (onClick)="clear()" label="Clear"></p-button>
+    <p-messages />
+   </div>
+   </div>
    

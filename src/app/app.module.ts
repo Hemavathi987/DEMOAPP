@@ -18,6 +18,8 @@ import { ButtonModule } from 'primeng/button';
 import { ToastModule } from 'primeng/toast';
 import { ConfirmPopupModule } from 'primeng/confirmpopup';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { TableModule } from 'primeng/table';
+import { MessagesModule } from 'primeng/messages';
 
 // PrimeNG services
 import { ConfirmationService, MessageService } from 'primeng/api';
@@ -44,7 +46,9 @@ import { ConfirmationService, MessageService } from 'primeng/api';
     ButtonModule,
     ToastModule,
     ConfirmPopupModule,
-    BrowserAnimationsModule
+    BrowserAnimationsModule,
+    TableModule,
+    MessagesModule
   ],
   providers: [ConfirmationService, MessageService],
   bootstrap: [AppComponent]
